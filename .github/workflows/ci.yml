@@ -16,7 +16,7 @@ jobs:
   # Heavy jobs run only on workflow_dispatch (the release dry run dispatches this on a release head); a pull request
   # runs public-sources.yml alone.
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || vars.OMX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -54,7 +54,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends build-essential debhelper dpkg-dev fakeroot
           dpkg-buildpackage -us -uc -b
   rpm:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || vars.OMX_RUNNER || 'ubuntu-latest' }}
     container: fedora:45
     steps:
       - uses: actions/checkout@v4
