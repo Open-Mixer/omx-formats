@@ -2,7 +2,7 @@
 # Copyright (C) 2026 Pau Aliagas
 Name: omx-formats
 Version: 0.1.0
-Release: 1%{?dist}
+Release: %{?omx_build}%{!?omx_build:1}%{?dist}
 License: GPL-3.0-or-later
 Summary: The plugin-format vocabulary of OpenMixer, one module per format
 URL: https://github.com/Open-Mixer/omx-formats
